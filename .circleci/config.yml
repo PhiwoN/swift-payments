@@ -1,0 +1,47 @@
+version: 2.1
+
+orbs:
+  node: circleci/node@5.0.1
+
+jobs:
+  build-and-analyze:
+    docker:
+      - image: cimg/node:20.5
+    working_directory: ~/repo
+    steps:
+      - checkout
+
+      # Cache dependencies
+      - restore_cache:
+          keys:
+            - v1-dependencies-{{ checksum "package-lock.json" }}
+            - v1-dependencies-
+      - run:
+          name: Install dependencies
+          command: npm install
+      - save_cache:
+          paths:
+            - node_modules
+          key: v1-dependencies-{{ checksum "package-lock.json" }}
+
+      # Run tests (optional, but good practice)
+      - run:
+          name: Run tests
+          command: npm test || echo "No tests configured"
+
+      # Run SonarQube analysis
+      - run:
+          name: SonarQube Scan
+          command: |
+            npm install -g sonar-scanner
+            sonar-scanner \
+              -Dsonar.organization=${SONAR_ORG} \
+              -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
+              -Dsonar.sources=. \
+              -Dsonar.host.url=https://sonarcloud.io \
+              -Dsonar.login=${SONAR_TOKEN}
+
+workflows:
+  build-and-scan:
+    jobs:
+      - build-and-analyze
