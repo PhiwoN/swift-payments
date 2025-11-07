@@ -1,0 +1,38 @@
+<!-- Save as swiftpay-logo.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="160" viewBox="0 0 600 160" role="img" aria-labelledby="title desc">
+  <title id="title">SwiftPay logo</title>
+  <desc id="desc">Green circular swift icon with white stylized S and wordmark "SwiftPay" in black</desc>
+
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#16a34a"></stop>
+      <stop offset="1" stop-color="#22c55e"></stop>
+    </linearGradient>
+
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.18"></feDropShadow>
+    </filter>
+
+    <style>
+      .word { font-family: Inter, "Helvetica Neue", Arial, sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+    </style>
+  </defs>
+
+  <!-- Icon group -->
+  <g transform="translate(40,20)" filter="url(#softShadow)">
+    <!-- outer black ring -->
+    <circle cx="60" cy="60" r="60" fill="#000"></circle>
+    <!-- inner green coin -->
+    <circle cx="60" cy="60" r="52" fill="url(#g)"></circle>
+    <!-- stylized white S / swift wing -->
+    <path d="M28 60c4-18 22-34 42-34 2 0 4 0 6 1-14 4-30 18-36 33-2 6-3 12 1 14 3 2 8 1 14-1 12-4 26-12 36-24 0 0 2 3 1 6-4 14-22 34-48 40-8 2-16 2-23 0-6-2-11-8-12-18-1-10 3-22 5-27z" fill="#fff" opacity="0.98"></path>
+    <!-- small white sparkle to add "payment"/value feel -->
+    <polygon points="96,20 100,28 108,30 102,36 103,44 96,40 89,44 90,36 84,30 92,28" fill="#fff" opacity="0.9" transform="translate(-6,2) scale(0.7)"></polygon>
+  </g>
+
+  <!-- Wordmark -->
+  <g transform="translate(160,95)">
+    <text x="0" y="0" class="word" font-size="48" fill="#000">Swift</text>
+    <text x="140" y="0" class="word" font-size="48" fill="#22c55e">Pay</text>
+  </g>
+</svg>
